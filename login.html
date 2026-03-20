@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | Ponto Brilho</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      /* Reutilizando as cores do seu tema */
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #00E5FF;
+            --dark-bg: #0A1118;
+            --card-bg: #111A24;
+            --text-light: #F8F9FA;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px 10px; /* Reduzi o padding para celulares */
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--secondary-color);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .header a {
+            color: var(--text-light);
+            text-decoration: none;
+            background: var(--primary-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .header a:hover {
+            background: var(--secondary-color);
+            color: var(--dark-bg);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .btn-delete {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-delete:hover {
+            background: #ff6b81;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 20px;
+            color: #ADB5BD;
+        }
+
+        /* ========================================= */
+        /* MÁGICA DA RESPONSIVIDADE (CELULAR)        */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            /* Esconde o cabeçalho da tabela */
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            /* Transforma cada linha em um cartão */
+            tr {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 10px;
+                margin-bottom: 20px;
+                padding: 10px;
+            }
+
+            /* Configura as células do cartão */
+            td {
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                position: relative;
+                padding-left: 50%;
+                text-align: right;
+                min-height: 30px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="header">
+            <h1><i class="fa-solid fa-clipboard-list"></i> Gestão de Agendamentos</h1>
+            <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Voltar ao Site</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Veículo</th>
+                    <th>Serviço</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-agendamentos">
+                </tbody>
+        </table>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // As SUAS chaves do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA0d0M9E8mz2QCFEHDDniwsXmTZ6qFrbo",
+            authDomain: "lava-rapido-1d70c.firebaseapp.com",
+            projectId: "lava-rapido-1d70c",
+            storageBucket: "lava-rapido-1d70c.firebasestorage.app",
+            messagingSenderId: "441250516419",
+            appId: "1:441250516419:web:0d37e4be06b081195c8176",
+            measurementId: "G-738PWRHV52"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const tbody = document.getElementById('tabela-agendamentos');
+
+        async function carregarAgendamentos() {
+            tbody.innerHTML = '<tr><td colspan="5" class="empty-msg">Carregando agendamentos...</td></tr>';
+            
+            try {
+                const q = query(collection(db, "agendamentos"), orderBy("data", "asc"));
+                const querySnapshot = await getDocs(q);
+                
+                tbody.innerHTML = ''; 
+
+                if(querySnapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty-msg">Nenhum agendamento encontrado no momento.</td></tr>';
+                    return;
+                }
+
+                querySnapshot.forEach((documento) => {
+                    const ag = documento.data();
+                    const id = documento.id;
+                    const dataFormatada = ag.data.split('-').reverse().join('/');
+                    
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${dataFormatada}</strong></td>
+                        <td>${ag.nome}</td>
+                        <td>${ag.veiculo}</td>
+                        <td>${ag.servico}</td>
+                        <td>
+                            <button class="btn-delete" data-id="${id}">
+                                <i class="fa-solid fa-check"></i> Concluir/Apagar
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (erro) {
+                console.error("Erro ao carregar dados: ", erro);
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-msg" style="color: #ff4757;">Erro de conexão. Lembre-se de abrir o arquivo com o Live Server!</td></tr>';
+            }
+        }
+
+        tbody.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.btn-delete');
+            if(btn) {
+                const idDocumento = btn.getAttribute('data-id');
+                if(confirm("Deseja concluir e apagar este agendamento?")) {
+                    btn.innerHTML = "Apagando...";
+                    try {
+                        await deleteDoc(doc(db, "agendamentos", idDocumento));
+                        carregarAgendamentos();
+                    } catch (erro) {
+                        alert("Erro ao apagar agendamento.");
+                        console.error(erro);
+                    }
+                }
+            }
+        });
+
+        // Carrega a tabela assim que a página abre
+        carregarAgendamentos();
+    </script>
+ 
+</body>
+</html>

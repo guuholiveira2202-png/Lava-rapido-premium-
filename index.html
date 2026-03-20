@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto Brilho | Lava Rápido Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis de Tema */
+        :root {
+            --primary-color: #007BFF;
+            --secondary-color: #00E5FF;
+            --dark-bg: #0A1118;
+            --card-bg: #111A24;
+            --text-light: #F8F9FA;
+            --text-muted: #ADB5BD;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* Reset Global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 17, 24, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--secondary-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 17, 24, 0.8), rgba(10, 17, 24, 0.9)), 
+                        url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&q=80') center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Botões */
+        .btn-primary, .btn-secondary {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.6);
+            transform: translateY(-3px);
+            color: var(--dark-bg);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: var(--dark-bg);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        /* Serviços */
+        .services {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            width: 320px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .featured {
+            border-top: 4px solid var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        /* Agendamento */
+        .booking {
+            padding: 100px 20px;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: center;
+        }
+
+        .booking-container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .booking-container p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            background: var(--dark-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #060a0f;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .socials i {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .socials i:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Classes de Animação do JS */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease-out;
+        }
+
+       /* Responsividade e Menu Mobile */
+@media (max-width: 768px) {
+    /* Esconde o menu fora da tela e prepara a animação */
+    .nav-links {
+        position: absolute;
+        top: 70px; /* Altura do menu */
+        left: 0;
+        width: 100%;
+        background: rgba(10, 17, 24, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 30px 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        transform: translateY(-200%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.4s ease-in-out;
+        z-index: 999;
+    }
+
+    /* Classe que o JavaScript vai adicionar para mostrar o menu */
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .featured {
+        transform: scale(1);
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-droplet"></i> Ponto<span>Brilho </span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#agendamento">Agendar</a></li>
+        </ul>
+        <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content fade-in">
+            <h1>Seu carro brilhando como novo</h1>
+            <p>Serviço premium de estética automotiva, lavagem detalhada e polimento. Cuidamos do seu veículo com os melhores produtos do mercado.</p>
+            <a href="#agendamento" class="btn-primary">Agendar Agora</a>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <h2 class="section-title">Nossos <span>Serviços</span></h2>
+        <div class="cards-container">
+            <div class="card slide-up">
+                <i class="fa-solid fa-car-side"></i>
+                <h3>Lavagem Express</h3>
+                <p>Lavagem externa com shampoo e pretinho nos pneus.</p>
+                <span class="price">R$ 20,00</span>
+            </div>
+            <div class="card slide-up featured">
+                <i class="fa-solid fa-sparkles"></i>
+                <h3>Lavagem Premium</h3>
+                <p>Detalhe completo: caixa de rodas, enceramento técnico e higienização interna.</p>
+                <span class="price">R$ 50,00</span>
+            </div>
+            <div class="card slide-up">
+                <i class="fa-solid fa-spray-can-sparkles"></i>
+                <h3>Polimento & Vitrificação</h3>
+                <p>Remoção de riscos, espelhamento da pintura e proteção cerâmica de até 3 anos.</p>
+                <span class="price">Sob Consulta</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="agendamento" class="booking">
+        <div class="booking-container fade-in">
+            <h2>Agende seu horário</h2>
+            <p>Preencha os dados abaixo e entraremos em contato para confirmar.</p>
+            <form id="bookingForm">
+                <div class="input-group">
+                    <input type="text" id="nome" required placeholder="Seu Nome">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="veiculo" required placeholder="Modelo do Veículo (ex: Civic)">
+                </div>
+                <div class="input-group">
+                    <select id="servico" required>
+                        <option value="" disabled selected>Escolha o Serviço</option>
+                        <option value="express">Lavagem Express</option>
+                        <option value="premium">Lavagem Premium</option>
+                        <option value="polimento">Polimento & Vitrificação</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="data" required title="Escolha a data">
+                </div>
+                <button type="submit" class="btn-secondary">Enviar Solicitação</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ponto Brilho - Lava Rápido. Todos os direitos reservados.</p>
+    
+    </footer>
+
+ <script type="module"> </script>
+        
+
+
+
+      <script type="module">
+        // 1. Importações corretas para usar direto no HTML (CDN)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // 2. As SUAS chaves do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA0d0M9E8mz2QCFEHDDniwsXmTZ6qFrbo",
+            authDomain: "lava-rapido-1d70c.firebaseapp.com",
+            projectId: "lava-rapido-1d70c",
+            storageBucket: "lava-rapido-1d70c.firebasestorage.app",
+            messagingSenderId: "441250516419",
+            appId: "1:441250516419:web:0d37e4be06b081195c8176",
+            measurementId: "G-738PWRHV52"
+        };
+
+        // 3. Inicializa o Firebase e o Banco de Dados (Firestore)
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ==========================================
+        // LÓGICA DO MENU MOBILE E ANIMAÇÕES
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const navbar = document.getElementById("navbar");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add("scrolled");
+                } else {
+                    navbar.classList.remove("scrolled");
+                }
+            });
+
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            const menuIcon = menuToggle.querySelector('i');
+
+            if(menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    if(navLinks.classList.contains('active')) {
+                        menuIcon.classList.replace('fa-bars', 'fa-xmark');
+                    } else {
+                        menuIcon.classList.replace('fa-xmark', 'fa-bars');
+                    }
+                });
+            }
+
+            const links = document.querySelectorAll('.nav-links li a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    if(menuIcon) menuIcon.classList.replace('fa-xmark', 'fa-bars');
+                });
+            });
+        });
+
+        // ==========================================
+        // ENVIO DO FORMULÁRIO PARA O BANCO DE DADOS
+        // ==========================================
+        const bookingForm = document.getElementById("bookingForm");
+        
+        if(bookingForm) {
+            bookingForm.addEventListener("submit", async (e) => {
+                e.preventDefault(); 
+                
+                const btnSubmit = bookingForm.querySelector('button[type="submit"]');
+                btnSubmit.innerHTML = "Enviando...";
+                btnSubmit.disabled = true;
+                
+                const nome = document.getElementById("nome").value;
+                const veiculo = document.getElementById("veiculo").value;
+                const servicoSelect = document.getElementById("servico");
+                const servico = servicoSelect.options[servicoSelect.selectedIndex].text;
+                const data = document.getElementById("data").value;
+
+                try {
+                    // Salva na coleção "agendamentos" no Firebase
+                    await addDoc(collection(db, "agendamentos"), {
+                        nome: nome,
+                        veiculo: veiculo,
+                        servico: servico,
+                        data: data,
+                        status: 'Pendente',
+                        dataCriacao: Date.now()
+                    });
+
+                    alert(`Tudo certo, ${nome}! Seu agendamento foi enviado para nossa equipe.`);
+                    bookingForm.reset();
+
+                } catch (erro) {
+                    console.error("Erro ao agendar: ", erro);
+                    alert("Erro ao enviar. Verifique se você abriu o site com o Live Server.");
+                } finally {
+                    btnSubmit.innerHTML = "Enviar Solicitação";
+                    btnSubmit.disabled = false;
+                }
+            });
+        }
+    </script>
+    </script>
+</body>
+</html>
